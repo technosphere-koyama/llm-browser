@@ -125,7 +125,7 @@ export class BrowserManager {
       : this.getCurrentSession();
 
     if (!session || session.pages.size === 0) return null;
-    return session.pages.values().next().value;
+    return session.pages.values().next().value ?? null;
   }
 
   /**

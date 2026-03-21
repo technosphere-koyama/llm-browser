@@ -347,9 +347,8 @@ export class DOMExtractor {
    * Get accessibility tree (simplified)
    */
   async getAccessibilityTree(options: { maxDepth?: number } = {}): Promise<any> {
-    const snapshot = await this.page.accessibility.snapshot({
-      interestingOnly: true,
-    });
+    // Use ARIA snapshot for accessibility information
+    const snapshot = await this.page.locator("body").ariaSnapshot();
     return snapshot;
   }
 
