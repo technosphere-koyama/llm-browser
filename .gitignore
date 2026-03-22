@@ -26,3 +26,6 @@ coverage/
 # Playwright
 playwright-report/
 test-results/
+
+# Qiita article
+QIITA.md
