@@ -11,13 +11,34 @@ LLMが高速に操作できるブラウザ自動化ツール。MCPプロトコ�
 
 ## インストール
 
+### 方法1: Dockerで実行（推奨）
+
+環境を汚さずに実行できます。
+
+```bash
+docker build -t llm-browser:latest .
+```
+
+`~/.claude/settings.json` に追加:
+
+```json
+{
+  "mcpServers": {
+    "llm-browser": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "llm-browser:latest"]
+    }
+  }
+}
+```
+
+### 方法2: 直接実行
+
 ```bash
 npm install
 npx playwright install chromium
 npm run build
 ```
-
-## Claude Codeでの使用
 
 `~/.claude/settings.json` に追加:
 
@@ -26,7 +47,7 @@ npm run build
   "mcpServers": {
     "llm-browser": {
       "command": "node",
-      "args": ["/path/to/technosphere-llm-browser/dist/index.js"]
+      "args": ["/path/to/llm-browser/dist/index.js"]
     }
   }
 }

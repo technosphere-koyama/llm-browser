@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  llm-browser:
+    build: .
+    stdin_open: true  # -i フラグ相当（MCPのstdin通信に必要）
+    tty: false
+    # 開発用: ソースコードをマウントしてホットリロード
+    # volumes:
+    #   - ./src:/app/src
+    #   - ./dist:/app/dist
